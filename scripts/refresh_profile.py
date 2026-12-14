@@ -110,11 +110,16 @@ def load_config(path=ROOT / "data/profile.json"):
         raise ProfileError("No release sources")
     links = config.get("links")
     hosts = {"shop": "drevengames.itch.io", "linkedin": "www.linkedin.com", "itch": "drevengames.itch.io",
-             "play": "play.google.com", "spotify": "open.spotify.com", "robot_anime": "open.spotify.com"}
+             "play": "play.google.com", "spotify": "open.spotify.com",
+             "dr_weeb": "open.spotify.com", "robot_anime": "open.spotify.com"}
     if not isinstance(links, dict) or links.keys() != hosts.keys():
         raise ProfileError("Invalid social links")
     for key, host in hosts.items():
-        https_url(links[key], host)
+        parts = https_url(links[key], host)
+        if host == "open.spotify.com":
+            kind = "playlist" if key == "spotify" else "artist"
+            if not re.fullmatch(rf"/{kind}/[A-Za-z0-9]+/?", parts.path):
+                raise ProfileError(f"Expected a Spotify {kind} link for {key}")
     return config
 
 

@@ -51,7 +51,7 @@ def render(config, live):
     links = config["links"]
     socials = "\n ".join(badge(links[k], k, name) for k, name in
                                     (("linkedin", "LinkedIn"), ("itch", "itch.io"),
-                                     ("play", "Google Play"), ("spotify", "Spotify")))
+                                     ("play", "Google Play"), ("spotify", "Spotify playlist")))
     return f'''<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-profile-dark.svg">
   <img src="assets/header-profile-light.svg" alt="Dreven: crab for tools, ECG pulse line for systems, fireworks for experiments, and scales for simulations." width="100%">
@@ -85,11 +85,14 @@ Latest stable release from each project, up to four. Dates are in UTC.
 
 ## Games and music
 
-My games are on itch.io and Google Play. I release music as Dr. Weeb and Robot Anime.
+My games are on itch.io and Google Play.
 
 <p>{badge(links["shop"], "idle-fantasy-shop", "Idle Fantasy Shop", width=196)}<br>
-{badge(links["itch"], "itch", "Games on itch.io")} {badge(links["play"], "play", "Google Play")}<br>
-{badge(links["spotify"], "dr-weeb", "Dr. Weeb")} {badge(links["robot_anime"], "robot-anime", "Robot Anime")}</p>
+{badge(links["itch"], "itch", "Games on itch.io")} {badge(links["play"], "play", "Google Play")}</p>
+
+I release music as Dr. Weeb and Robot Anime. {link(links["spotify"], "Listen to both on Spotify")}.
+
+<p>{badge(links["dr_weeb"], "dr-weeb", "Dr. Weeb")} {badge(links["robot_anime"], "robot-anime", "Robot Anime")}</p>
 
 ---
 
