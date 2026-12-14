@@ -116,6 +116,21 @@ class ContractTests(unittest.TestCase):
     def test_config_rejects_social_redirect_host(self):
         self.config_error(lambda c: c["links"].update(spotify="https://redirect.example/spotify"))
 
+    def test_spotify_playlist_and_artists_are_not_interchangeable(self):
+        for artist in ("dr_weeb", "robot_anime"):
+            with self.subTest(artist=artist):
+                self.config_error(lambda c: c["links"].update(spotify=c["links"][artist]))
+                self.config_error(lambda c: c["links"].update({artist: c["links"]["spotify"]}))
+
+    def test_spotify_destinations(self):
+        intro, music = build_static.render(self.config, "").split("## Games and music")
+        links = self.config["links"]
+        self.assertIn(f'href="{links["spotify"]}"><img src="assets/links/spotify.svg"', intro)
+        self.assertIn(f'href="{links["spotify"]}"', music)
+        for key in ("dr_weeb", "robot_anime"):
+            asset = key.replace("_", "-")
+            self.assertIn(f'href="{links[key]}"><img src="assets/links/{asset}.svg"', music)
+
     def test_four_distinct_sources_and_stable_tie(self):
         chosen = self.latest()
         self.assertEqual([x["project"]["slug"] for x in chosen],
